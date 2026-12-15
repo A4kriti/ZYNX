@@ -1,0 +1,287 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================
+   ZYNX DARK THEME
+   Black + Purple + Blue
+========================================= */
+
+:root {
+  --bg: 7 7 13;             /* #07070D */
+  --panel: 16 16 28;        /* #10101C */
+  --panel-2: 24 24 39;      /* #181827 */
+  --line: 37 37 54;         /* #252536 */
+  --mute: 161 161 181;      /* #A1A1B5 */
+
+  --accent: 192 132 252;    /* #C084FC - Purple */
+  --accent-2: 96 165 250;   /* #60A5FA - Blue */
+
+  --success: 52 211 153;    /* #34D399 - Green */
+  --danger: 248 113 113;    /* #F87171 - Red */
+  --warn: 251 191 36;       /* #FBBF24 - Yellow */
+
+  color-scheme: dark;
+}
+
+
+/* =========================================
+   ZYNX LIGHT THEME
+========================================= */
+
+[data-theme="light"] {
+  --bg: 246 248 251;
+  --panel: 255 255 255;
+  --panel-2: 241 245 249;
+  --line: 226 232 240;
+  --mute: 100 116 139;
+
+  --accent: 109 40 217;     /* #6D28D9 */
+  --accent-2: 29 78 216;    /* #1D4ED8 */
+
+  --success: 4 120 87;
+  --danger: 220 38 38;
+  --warn: 180 83 9;
+
+  color-scheme: light;
+}
+
+
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bg text-white antialiased font-body;
+
+  min-height: 100vh;
+}
+
+[data-theme="light"] body {
+  @apply text-slate-900;
+}
+
+
+/* =========================================
+   TEXT SELECTION
+========================================= */
+
+::selection {
+  background: #6D28D9;
+  color: #FFFFFF;
+}
+
+
+/* =========================================
+   FOCUS EFFECT
+========================================= */
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
+.field {
+  @apply w-full rounded-md border border-line
+  bg-bg px-3 py-2 text-sm placeholder-mute/60;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.field:focus {
+  border-color: rgb(var(--accent));
+
+  box-shadow:
+    0 0 0 3px rgb(var(--accent) / 0.12);
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn {
+  @apply rounded-md px-4 py-2
+  text-sm font-medium disabled:opacity-60;
+
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+/* Purple and Blue Gradient Button */
+
+.btn-gradient {
+  @apply inline-flex items-center justify-center
+  gap-2 rounded-lg px-5 py-3
+  text-sm font-semibold text-white;
+
+  background: linear-gradient(
+    110deg,
+    #7C3AED,
+    #2563EB
+  );
+
+  transition: box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.btn-gradient:hover:not(:disabled) {
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.35);
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   GRADIENT TEXT
+========================================= */
+
+.gradient-text {
+  color: #C084FC;
+
+  background: linear-gradient(
+    90deg,
+    #C084FC,
+    #818CF8,
+    #60A5FA
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .gradient-text {
+  background-image: linear-gradient(
+    90deg,
+    #6D28D9,
+    #1D4ED8
+  );
+}
+
+
+/* =========================================
+   HERO GRADIENT BACKGROUND
+   No background image
+========================================= */
+
+.hero-gradient {
+  background:
+    radial-gradient(
+      ellipse at bottom left,
+      rgba(124, 58, 237, 0.22),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at bottom right,
+      rgba(37, 99, 235, 0.22),
+      transparent 50%
+    ),
+    rgb(var(--bg));
+}
+
+
+/* =========================================
+   CARD HOVER EFFECT
+========================================= */
+
+.gradient-card {
+  background: rgb(var(--panel));
+
+  border: 1px solid rgb(var(--line));
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.gradient-card:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+
+  box-shadow:
+    0 0 35px rgba(139, 92, 246, 0.12);
+
+  transform: translateY(-4px);
+}
+
+
+/* =========================================
+   OPTIONAL GRID BACKGROUND
+========================================= */
+
+.bg-grid {
+  background-image:
+    linear-gradient(
+      rgb(var(--line) / 0.5) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgb(var(--line) / 0.5) 1px,
+      transparent 1px
+    );
+
+  background-size: 34px 34px;
+}
+
+
+/* =========================================
+   CUSTOM SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--accent) / 0.45);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--accent) / 0.75);
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .gradient-card:hover,
+  .btn-gradient:hover {
+    transform: none;
+  }
+}
