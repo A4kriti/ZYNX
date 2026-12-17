@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { analyseSecurityEvent } from "@/lib/sqli-monitor";
+import { analyseSecurityEvent } from "../../../lib/sqli-monitor";
 
 export async function POST(request) {
   try {
@@ -16,14 +16,12 @@ export async function POST(request) {
     }
 
     const event = await request.json();
-
     const result = analyseSecurityEvent(event);
 
     return NextResponse.json({
       success: true,
       result
     });
-
   } catch {
     return NextResponse.json(
       { error: "Invalid security event" },
